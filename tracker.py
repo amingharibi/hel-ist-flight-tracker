@@ -82,7 +82,7 @@ def parse_baggage_summary(baggage_prices: dict[str, Any] | list[Any] | None) -> 
             if "free" in lower or "included" in lower:
                 checked_fee = 0.0
                 break
-            match = re.search(r"(\d+(?:\.\d+)?)", line.split(":", 1)[-1])
+            match = re.search(r"(\d+(?:\.\d+)?)", line.rsplit(":", 1)[-1])
             if match:
                 checked_fee = float(match.group(1))
                 break

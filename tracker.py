@@ -19,20 +19,23 @@ def parse_csv_env(name: str, default: str) -> list[str]:
 
 
 def build_search_matrix() -> list[tuple[str, str, str]]:
-    """Return all (arrival_airport, outbound_date, return_date) combinations."""
+    """Return all (arrival_airport_query, outbound_date, return_date) combinations.
+
+    Note: By default ARRIVAL_QUERY is 'IST,SAW', which searches both Istanbul airports
+    in a single SerpApi call (35 total combinations for 5 outbound x 7 return lengths).
+    """
     start = date.fromisoformat(os.getenv("OUTBOUND_START", "2027-03-14"))
     end = date.fromisoformat(os.getenv("OUTBOUND_END", "2027-03-18"))
     min_days = int(os.getenv("MIN_TRIP_DAYS", "30"))
     max_days = int(os.getenv("MAX_TRIP_DAYS", "36"))
-    arrivals = parse_csv_env("ARRIVAL_AIRPORTS", "IST,SAW")
+    arrival_query = os.getenv("ARRIVAL_QUERY", "IST,SAW").strip()
 
     combos: list[tuple[str, str, str]] = []
     current = start
     while current <= end:
         for stay in range(min_days, max_days + 1):
             ret = current + timedelta(days=stay)
-            for airport in arrivals:
-                combos.append((airport, current.isoformat(), ret.isoformat()))
+            combos.append((arrival_query, current.isoformat(), ret.isoformat()))
         current += timedelta(days=1)
     return combos
 
@@ -74,7 +77,6 @@ def parse_baggage_summary(baggage_prices: dict[str, Any] | list[Any] | None) -> 
     elif isinstance(baggage_prices, list):
         lines.extend(str(x) for x in baggage_prices)
 
-    # Look for a 1st checked bag price like "1st checked bag: 60" or "€60"
     checked_fee: float | None = None
     for line in lines:
         lower = line.lower()
@@ -90,6 +92,30 @@ def parse_baggage_summary(baggage_prices: dict[str, Any] | list[Any] | None) -> 
     return lines, checked_fee
 
 
+def format_booking_options(booking_options: list[dict[str, Any]] | None, currency: str) -> list[str]:
+    """Summarize fare tiers (e.g. Light vs Saver/Flex with baggage) from booking_options."""
+    if not booking_options:
+        return []
+    tiers: list[str] = []
+    seen: set[str] = set()
+    for opt in booking_options:
+        together = opt.get("together") or {}
+        if not together:
+            continue
+        provider = together.get("book_with", "Airline")
+        title = together.get("option_title") or "Standard"
+        price = together.get("price")
+        exts = together.get("extensions") or []
+        bag_exts = [e for e in exts if any(k in e.lower() for k in ("bag", "carry-on", "luggage", "checked"))]
+        key = f"{provider}:{title}:{price}"
+        if key in seen or price is None:
+            continue
+        seen.add(key)
+        note = f" ({', '.join(bag_exts)})" if bag_exts else ""
+        tiers.append(f"{provider} {title}: {price} {currency}{note}")
+    return tiers[:5]
+
+
 def fetch_baggage_details(
     api_key: str,
     departure_id: str,
@@ -97,13 +123,14 @@ def fetch_baggage_details(
     outbound_date: str,
     return_date: str,
     currency: str,
+    gl: str,
     stops: str,
     carry_on_bags: str,
     departure_token: str | None,
-) -> tuple[list[str], float | None]:
-    """Follow departure_token -> booking_token to retrieve Google Flights baggage_prices."""
+) -> tuple[list[str], float | None, list[str]]:
+    """Follow departure_token -> booking_token to retrieve baggage_prices and fare tiers."""
     if not departure_token:
-        return [], None
+        return [], None, []
 
     base_params = {
         "engine": "google_flights",
@@ -114,6 +141,7 @@ def fetch_baggage_details(
         "type": "1",
         "stops": stops,
         "currency": currency,
+        "gl": gl,
         "carry_on_bags": carry_on_bags,
         "hl": "en",
         "api_key": api_key,
@@ -130,7 +158,7 @@ def fetch_baggage_details(
         ret_candidates = (ret_data.get("best_flights") or []) + (ret_data.get("other_flights") or [])
         valid_ret = [c for c in ret_candidates if c.get("booking_token") and not has_self_transfer(c)]
         if not valid_ret:
-            return [], None
+            return [], None, []
 
         cheapest_ret = min(valid_ret, key=lambda x: x.get("price", float("inf")))
         booking_token = cheapest_ret.get("booking_token")
@@ -142,23 +170,30 @@ def fetch_baggage_details(
         )
         book_resp.raise_for_status()
         book_data = book_resp.json()
+
+        booking_options = book_data.get("booking_options") or []
+        fare_tiers = format_booking_options(booking_options, currency)
+
         baggage_prices = book_data.get("baggage_prices")
-        if not baggage_prices and book_data.get("booking_options"):
-            first_opt = book_data["booking_options"][0]
+        if not baggage_prices and booking_options:
+            first_opt = booking_options[0]
             baggage_prices = first_opt.get("baggage_prices") or (first_opt.get("together") or {}).get("baggage_prices")
-        return parse_baggage_summary(baggage_prices)
+
+        bag_lines, checked_fee = parse_baggage_summary(baggage_prices)
+        return bag_lines, checked_fee, fare_tiers
     except Exception as exc:
         print(f"  WARN baggage lookup failed: {exc}")
-        return [], None
+        return [], None, []
 
 
 def fetch_cheapest_flight(
     api_key: str,
     departure_id: str,
-    arrival_id: str,
+    arrival_query: str,
     outbound_date: str,
     return_date: str,
     currency: str,
+    gl: str,
     stops: str,
     carry_on_bags: str,
 ) -> dict[str, Any] | None:
@@ -166,12 +201,13 @@ def fetch_cheapest_flight(
     params = {
         "engine": "google_flights",
         "departure_id": departure_id,
-        "arrival_id": arrival_id,
+        "arrival_id": arrival_query,
         "outbound_date": outbound_date,
         "return_date": return_date,
         "type": "1",  # Round trip
         "stops": stops,  # 1 = Nonstop only, 2 = 1 stop or fewer
         "currency": currency,
+        "gl": gl,
         "carry_on_bags": carry_on_bags,
         "hl": "en",
         "api_key": api_key,
@@ -200,9 +236,11 @@ def fetch_cheapest_flight(
     flight_numbers = [f.get("flight_number", "") for f in flights if f.get("flight_number")]
     dep_time = ((flights[0].get("departure_airport") or {}).get("time")) if flights else None
     arr_time = ((flights[-1].get("arrival_airport") or {}).get("time")) if flights else None
+    actual_arrival = ((flights[-1].get("arrival_airport") or {}).get("id")) if flights else arrival_query
 
     google_url = (data.get("search_metadata") or {}).get("google_flights_url") or (
-        f"https://www.google.com/travel/flights?q=Flights%20to%20{arrival_id}%20from%20{departure_id}"
+        f"https://www.google.com/travel/flights?hl=en&gl={gl}&curr={currency}"
+        f"&q=Flights%20to%20{actual_arrival}%20from%20{departure_id}"
         f"%20on%20{outbound_date}%20through%20{return_date}"
     )
 
@@ -210,7 +248,8 @@ def fetch_cheapest_flight(
 
     return {
         "departure_id": departure_id,
-        "arrival_id": arrival_id,
+        "arrival_id": actual_arrival,
+        "arrival_query": arrival_query,
         "outbound_date": outbound_date,
         "return_date": return_date,
         "trip_days": trip_days,
@@ -225,6 +264,7 @@ def fetch_cheapest_flight(
         "stops_count": max(0, len(flights) - 1),
         "departure_token": cheapest.get("departure_token"),
         "baggage_notes": [],
+        "fare_tiers": [],
         "checked_bag_fee_est": None,
         "total_with_checked_bag_est": None,
         "google_flights_url": google_url,
@@ -271,6 +311,8 @@ def format_deal(deal: dict[str, Any]) -> str:
         )
     if deal.get("baggage_notes"):
         lines.append("Baggage Details: " + " | ".join(deal["baggage_notes"]))
+    if deal.get("fare_tiers"):
+        lines.append("Fare Options: " + " | ".join(deal["fare_tiers"]))
 
     airline_line = f"Airline: {airlines}" + (f" ({flight_nums})" if flight_nums else "")
     lines.append(airline_line)
@@ -286,12 +328,13 @@ def main() -> None:
     api_key = os.environ["SERPAPI_KEY"]
     departure_id = os.getenv("DEPARTURE_AIRPORT", "HEL")
     currency = os.getenv("CURRENCY", "EUR")
+    gl = os.getenv("COUNTRY_CODE", "fi")
     stops = os.getenv("STOPS", "1")  # 1 = Nonstop only (no self-transfer)
     carry_on_bags = os.getenv("CARRY_ON_BAGS", "1")
     fetch_baggage = os.getenv("FETCH_BAGGAGE_DETAILS", "true").lower() == "true"
     target_price_raw = os.getenv("TARGET_PRICE", "").strip()
     target_price = float(target_price_raw) if target_price_raw else None
-    max_per_run = int(os.getenv("MAX_SEARCHES_PER_RUN", "2"))
+    max_per_run = int(os.getenv("MAX_SEARCHES_PER_RUN", "5"))
     daily_report = os.getenv("DAILY_REPORT", "true").lower() == "true"
     always_notify = os.getenv("ALWAYS_NOTIFY", "false").lower() == "true"
 
@@ -306,32 +349,36 @@ def main() -> None:
         batch = [matrix[(cursor + i) % len(matrix)] for i in range(max_per_run)]
         next_cursor = (cursor + max_per_run) % len(matrix)
 
-    print(f"Checking {len(batch)} of {len(matrix)} combinations (stops={stops}, carry_on_bags={carry_on_bags})...")
+    print(
+        f"Checking {len(batch)} of {len(matrix)} flexible date pairs "
+        f"(gl={gl}, stops={stops}, carry_on_bags={carry_on_bags})..."
+    )
 
     run_deals: list[dict[str, Any]] = []
-    for arrival_id, out_date, ret_date in batch:
+    for arrival_query, out_date, ret_date in batch:
         try:
             deal = fetch_cheapest_flight(
                 api_key=api_key,
                 departure_id=departure_id,
-                arrival_id=arrival_id,
+                arrival_query=arrival_query,
                 outbound_date=out_date,
                 return_date=ret_date,
                 currency=currency,
+                gl=gl,
                 stops=stops,
                 carry_on_bags=carry_on_bags,
             )
             if deal:
-                print(f"  {departure_id}->{arrival_id} {out_date}..{ret_date}: {deal['price']} {currency}")
+                print(f"  {departure_id}->{deal['arrival_id']} {out_date}..{ret_date}: {deal['price']} {currency}")
                 run_deals.append(deal)
-                key = f"{arrival_id}_{out_date}_{ret_date}"
+                key = f"{out_date}_{ret_date}"
                 prev = state["history"].get(key)
                 if prev is None or deal["price"] < prev["price"]:
                     state["history"][key] = deal
             else:
-                print(f"  {departure_id}->{arrival_id} {out_date}..{ret_date}: no matching flights")
+                print(f"  {departure_id}->{arrival_query} {out_date}..{ret_date}: no matching flights")
         except Exception as exc:
-            print(f"  ERROR {departure_id}->{arrival_id} {out_date}..{ret_date}: {exc}")
+            print(f"  ERROR {departure_id}->{arrival_query} {out_date}..{ret_date}: {exc}")
 
     state["cursor"] = next_cursor
 
@@ -339,18 +386,20 @@ def main() -> None:
     best_this_run = min(run_deals, key=lambda d: d["price"]) if run_deals else None
 
     if best_this_run and fetch_baggage:
-        bag_notes, checked_fee = fetch_baggage_details(
+        bag_notes, checked_fee, fare_tiers = fetch_baggage_details(
             api_key=api_key,
             departure_id=departure_id,
             arrival_id=best_this_run["arrival_id"],
             outbound_date=best_this_run["outbound_date"],
             return_date=best_this_run["return_date"],
             currency=currency,
+            gl=gl,
             stops=stops,
             carry_on_bags=carry_on_bags,
             departure_token=best_this_run.get("departure_token"),
         )
         best_this_run["baggage_notes"] = bag_notes
+        best_this_run["fare_tiers"] = fare_tiers
         best_this_run["checked_bag_fee_est"] = checked_fee
         if checked_fee is not None:
             best_this_run["total_with_checked_bag_est"] = round(best_this_run["price"] + checked_fee, 2)
@@ -361,7 +410,6 @@ def main() -> None:
     if is_new_low and best_this_run:
         state["best_overall"] = best_this_run
 
-    # Strip transient departure_token before saving state.json
     for item in list(state.get("history", {}).values()) + ([state["best_overall"]] if state.get("best_overall") else []):
         if isinstance(item, dict):
             item.pop("departure_token", None)
@@ -390,11 +438,11 @@ def main() -> None:
             f"- {d['departure_id']}->{d['arrival_id']} | {d['outbound_date']} to {d['return_date']} ({d['trip_days']}d) | {d['price']} {d['currency']} | {', '.join(d['airlines'])}"
             for d in sorted(run_deals, key=lambda x: x["price"])
         ]
-        sections.append("ALL DATES CHECKED TODAY:\n" + "\n".join(today_lines))
+        sections.append("ALL FLEXIBLE DATES CHECKED TODAY:\n" + "\n".join(today_lines))
     else:
         sections.append("No matching nonstop flights were returned in today's batch.")
 
-    sections.append(f"Tracker progress: {len(state.get('history', {}))} / {len(matrix)} date-airport pairs checked so far.")
+    sections.append(f"Flexible date coverage: {len(state.get('history', {}))} / {len(matrix)} date pairs checked so far.")
 
     best_ref = state.get("best_overall") or best_this_run
     if best_ref:

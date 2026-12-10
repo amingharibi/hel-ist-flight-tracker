@@ -6,8 +6,16 @@ on:
     - cron: "0 8 * * *"
   workflow_dispatch:
     inputs:
+      check_all_dates:
+        description: "Scan all 35 flexible date pairs in this single run (uses ~37 SerpApi credits)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
       always_notify:
-        description: "Force email notification (daily report is already enabled by default)"
+        description: "Send email report"
         required: false
         default: "true"
         type: choice
@@ -26,6 +34,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Pull latest state
+        run: git pull --rebase origin main || true
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -43,12 +54,13 @@ jobs:
           SMTP_HOST: ${{ vars.SMTP_HOST || 'smtp.gmail.com' }}
           SMTP_PORT: ${{ vars.SMTP_PORT || '465' }}
           CURRENCY: ${{ vars.CURRENCY || 'EUR' }}
+          COUNTRY_CODE: ${{ vars.COUNTRY_CODE || 'fi' }}
           STOPS: ${{ vars.STOPS || '1' }}
           CARRY_ON_BAGS: ${{ vars.CARRY_ON_BAGS || '1' }}
           FETCH_BAGGAGE_DETAILS: ${{ vars.FETCH_BAGGAGE_DETAILS || 'true' }}
           TARGET_PRICE: ${{ vars.TARGET_PRICE || '' }}
-          MAX_SEARCHES_PER_RUN: ${{ vars.MAX_SEARCHES_PER_RUN || '2' }}
-          ARRIVAL_AIRPORTS: ${{ vars.ARRIVAL_AIRPORTS || 'IST,SAW' }}
+          MAX_SEARCHES_PER_RUN: ${{ github.event.inputs.check_all_dates == 'true' && '0' || vars.MAX_SEARCHES_PER_RUN || '5' }}
+          ARRIVAL_QUERY: ${{ vars.ARRIVAL_QUERY || 'IST,SAW' }}
           DAILY_REPORT: ${{ vars.DAILY_REPORT || 'true' }}
           ALWAYS_NOTIFY: ${{ github.event.inputs.always_notify || 'true' }}
         run: python tracker.py

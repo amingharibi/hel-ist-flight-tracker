@@ -1,0 +1,77 @@
+{
+  "best_overall": {
+    "airlines": [
+      "Pegasus"
+    ],
+    "arrival_id": "SAW",
+    "arrival_time": "2027-03-14 19:50",
+    "baggage_notes": [],
+    "carry_on_bags": 1,
+    "checked_bag_fee_est": null,
+    "currency": "EUR",
+    "departure_id": "HEL",
+    "departure_time": "2027-03-14 15:00",
+    "flight_numbers": [
+      "PC 1312"
+    ],
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=EUR&tfs=CBwQAhogEgoyMDI3LTAzLTE0KABqBwgBEgNIRUxyBwgBEgNTQVcaIBIKMjAyNy0wNC0xMygAagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
+    "outbound_date": "2027-03-14",
+    "price": 373,
+    "return_date": "2027-04-13",
+    "stops_count": 0,
+    "total_duration_min": 230,
+    "total_with_checked_bag_est": null,
+    "trip_days": 30
+  },
+  "cursor": 2,
+  "history": {
+    "IST_2027-03-14_2027-04-13": {
+      "airlines": [
+        "Turkish Airlines"
+      ],
+      "arrival_id": "IST",
+      "arrival_time": "2027-03-14 16:45",
+      "baggage_notes": [],
+      "carry_on_bags": 1,
+      "checked_bag_fee_est": null,
+      "currency": "EUR",
+      "departure_id": "HEL",
+      "departure_time": "2027-03-14 11:55",
+      "flight_numbers": [
+        "TK 1762"
+      ],
+      "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=EUR&tfs=CBwQAhogEgoyMDI3LTAzLTE0KABqBwgBEgNIRUxyBwgBEgNJU1QaIBIKMjAyNy0wNC0xMygAagcIARIDSVNUcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
+      "outbound_date": "2027-03-14",
+      "price": 445,
+      "return_date": "2027-04-13",
+      "stops_count": 0,
+      "total_duration_min": 230,
+      "total_with_checked_bag_est": null,
+      "trip_days": 30
+    },
+    "SAW_2027-03-14_2027-04-13": {
+      "airlines": [
+        "Pegasus"
+      ],
+      "arrival_id": "SAW",
+      "arrival_time": "2027-03-14 19:50",
+      "baggage_notes": [],
+      "carry_on_bags": 1,
+      "checked_bag_fee_est": null,
+      "currency": "EUR",
+      "departure_id": "HEL",
+      "departure_time": "2027-03-14 15:00",
+      "flight_numbers": [
+        "PC 1312"
+      ],
+      "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=EUR&tfs=CBwQAhogEgoyMDI3LTAzLTE0KABqBwgBEgNIRUxyBwgBEgNTQVcaIBIKMjAyNy0wNC0xMygAagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
+      "outbound_date": "2027-03-14",
+      "price": 373,
+      "return_date": "2027-04-13",
+      "stops_count": 0,
+      "total_duration_min": 230,
+      "total_with_checked_bag_est": null,
+      "trip_days": 30
+    }
+  }
+}

@@ -7,13 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       always_notify:
-        description: "Send email even if price is not a new low (useful for testing)"
+        description: "Force email notification (daily report is already enabled by default)"
         required: false
-        default: "false"
+        default: "true"
         type: choice
         options:
-          - "false"
           - "true"
+          - "false"
 
 permissions:
   contents: write
@@ -44,10 +44,13 @@ jobs:
           SMTP_PORT: ${{ vars.SMTP_PORT || '465' }}
           CURRENCY: ${{ vars.CURRENCY || 'EUR' }}
           STOPS: ${{ vars.STOPS || '1' }}
+          CARRY_ON_BAGS: ${{ vars.CARRY_ON_BAGS || '1' }}
+          FETCH_BAGGAGE_DETAILS: ${{ vars.FETCH_BAGGAGE_DETAILS || 'true' }}
           TARGET_PRICE: ${{ vars.TARGET_PRICE || '' }}
-          MAX_SEARCHES_PER_RUN: ${{ vars.MAX_SEARCHES_PER_RUN || '3' }}
+          MAX_SEARCHES_PER_RUN: ${{ vars.MAX_SEARCHES_PER_RUN || '2' }}
           ARRIVAL_AIRPORTS: ${{ vars.ARRIVAL_AIRPORTS || 'IST,SAW' }}
-          ALWAYS_NOTIFY: ${{ github.event.inputs.always_notify || 'false' }}
+          DAILY_REPORT: ${{ vars.DAILY_REPORT || 'true' }}
+          ALWAYS_NOTIFY: ${{ github.event.inputs.always_notify || 'true' }}
         run: python tracker.py
 
       - name: Commit updated price history

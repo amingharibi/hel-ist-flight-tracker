@@ -1,0 +1,61 @@
+name: HEL-IST Google Flights Tracker
+
+on:
+  schedule:
+    # Runs once daily at 08:00 UTC (10:00 EET / 11:00 EEST)
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+    inputs:
+      always_notify:
+        description: "Send email even if price is not a new low (useful for testing)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: write
+
+jobs:
+  track-flights:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Google Flights tracker
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          SMTP_HOST: ${{ vars.SMTP_HOST || 'smtp.gmail.com' }}
+          SMTP_PORT: ${{ vars.SMTP_PORT || '465' }}
+          CURRENCY: ${{ vars.CURRENCY || 'EUR' }}
+          STOPS: ${{ vars.STOPS || '1' }}
+          TARGET_PRICE: ${{ vars.TARGET_PRICE || '' }}
+          MAX_SEARCHES_PER_RUN: ${{ vars.MAX_SEARCHES_PER_RUN || '3' }}
+          ARRIVAL_AIRPORTS: ${{ vars.ARRIVAL_AIRPORTS || 'IST,SAW' }}
+          ALWAYS_NOTIFY: ${{ github.event.inputs.always_notify || 'false' }}
+        run: python tracker.py
+
+      - name: Commit updated price history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain state.json)" ]; then
+            git add state.json
+            git commit -m "chore: update flight price state"
+            git push
+          fi

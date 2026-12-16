@@ -31,8 +31,60 @@
     "total_with_checked_bag_est": null,
     "trip_days": 32
   },
-  "cursor": 32,
+  "cursor": 2,
   "history": {
+    "2027-03-14_2027-04-13": {
+      "airlines": [
+        "Pegasus"
+      ],
+      "arrival_id": "SAW",
+      "arrival_query": "IST,SAW",
+      "arrival_time": "2027-03-14 19:50",
+      "baggage_notes": [],
+      "carry_on_bags": 1,
+      "checked_bag_fee_est": null,
+      "currency": "EUR",
+      "departure_id": "HEL",
+      "departure_time": "2027-03-14 15:00",
+      "fare_tiers": [],
+      "flight_numbers": [
+        "PC 1312"
+      ],
+      "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE0KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0xMygAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
+      "outbound_date": "2027-03-14",
+      "price": 386,
+      "return_date": "2027-04-13",
+      "stops_count": 0,
+      "total_duration_min": 230,
+      "total_with_checked_bag_est": null,
+      "trip_days": 30
+    },
+    "2027-03-14_2027-04-14": {
+      "airlines": [
+        "Pegasus"
+      ],
+      "arrival_id": "SAW",
+      "arrival_query": "IST,SAW",
+      "arrival_time": "2027-03-14 19:50",
+      "baggage_notes": [],
+      "carry_on_bags": 1,
+      "checked_bag_fee_est": null,
+      "currency": "EUR",
+      "departure_id": "HEL",
+      "departure_time": "2027-03-14 15:00",
+      "fare_tiers": [],
+      "flight_numbers": [
+        "PC 1312"
+      ],
+      "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE0KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0xNCgAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
+      "outbound_date": "2027-03-14",
+      "price": 386,
+      "return_date": "2027-04-14",
+      "stops_count": 0,
+      "total_duration_min": 230,
+      "total_with_checked_bag_est": null,
+      "trip_days": 31
+    },
     "2027-03-14_2027-04-15": {
       "airlines": [
         "Pegasus"
@@ -848,6 +900,90 @@
       "total_duration_min": 230,
       "total_with_checked_bag_est": null,
       "trip_days": 33
+    },
+    "2027-03-18_2027-04-21": {
+      "airlines": [
+        "Pegasus"
+      ],
+      "arrival_id": "SAW",
+      "arrival_query": "IST,SAW",
+      "arrival_time": "2027-03-18 23:25",
+      "baggage_notes": [],
+      "carry_on_bags": 1,
+      "checked_bag_fee_est": null,
+      "currency": "EUR",
+      "departure_id": "HEL",
+      "departure_time": "2027-03-18 18:35",
+      "fare_tiers": [
+        "Pegasus Light: 268 EUR",
+        "Pegasus Saver: 332 EUR",
+        "Pegasus Saver Plus: 362 EUR",
+        "Pegasus Comfort Flex: 390 EUR",
+        "Booking.com Standard: 257 EUR"
+      ],
+      "flight_numbers": [
+        "PC 1314"
+      ],
+      "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE4KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0yMSgAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
+      "outbound_date": "2027-03-18",
+      "price": 268,
+      "return_date": "2027-04-21",
+      "stops_count": 0,
+      "total_duration_min": 230,
+      "total_with_checked_bag_est": null,
+      "trip_days": 34
+    },
+    "2027-03-18_2027-04-22": {
+      "airlines": [
+        "Pegasus"
+      ],
+      "arrival_id": "SAW",
+      "arrival_query": "IST,SAW",
+      "arrival_time": "2027-03-18 23:25",
+      "baggage_notes": [],
+      "carry_on_bags": 1,
+      "checked_bag_fee_est": null,
+      "currency": "EUR",
+      "departure_id": "HEL",
+      "departure_time": "2027-03-18 18:35",
+      "fare_tiers": [],
+      "flight_numbers": [
+        "PC 1314"
+      ],
+      "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE4KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0yMigAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
+      "outbound_date": "2027-03-18",
+      "price": 280,
+      "return_date": "2027-04-22",
+      "stops_count": 0,
+      "total_duration_min": 230,
+      "total_with_checked_bag_est": null,
+      "trip_days": 35
+    },
+    "2027-03-18_2027-04-23": {
+      "airlines": [
+        "Pegasus"
+      ],
+      "arrival_id": "SAW",
+      "arrival_query": "IST,SAW",
+      "arrival_time": "2027-03-18 23:25",
+      "baggage_notes": [],
+      "carry_on_bags": 1,
+      "checked_bag_fee_est": null,
+      "currency": "EUR",
+      "departure_id": "HEL",
+      "departure_time": "2027-03-18 18:35",
+      "fare_tiers": [],
+      "flight_numbers": [
+        "PC 1314"
+      ],
+      "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE4KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0yMygAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
+      "outbound_date": "2027-03-18",
+      "price": 280,
+      "return_date": "2027-04-23",
+      "stops_count": 0,
+      "total_duration_min": 230,
+      "total_with_checked_bag_est": null,
+      "trip_days": 36
     },
     "IST_2027-03-14_2027-04-13": {
       "airlines": [

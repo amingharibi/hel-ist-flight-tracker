@@ -31,7 +31,7 @@
     "total_with_checked_bag_est": null,
     "trip_days": 32
   },
-  "cursor": 32,
+  "cursor": 2,
   "history": {
     "2027-03-14_2027-04-13": {
       "airlines": [
@@ -52,7 +52,7 @@
       ],
       "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE0KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0xMygAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
       "outbound_date": "2027-03-14",
-      "price": 386,
+      "price": 382,
       "return_date": "2027-04-13",
       "stops_count": 0,
       "total_duration_min": 230,

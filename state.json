@@ -31,7 +31,7 @@
     "total_with_checked_bag_est": null,
     "trip_days": 32
   },
-  "cursor": 22,
+  "cursor": 27,
   "history": {
     "2027-03-14_2027-04-13": {
       "airlines": [
@@ -643,18 +643,18 @@
       "departure_id": "HEL",
       "departure_time": "2027-03-17 14:45",
       "fare_tiers": [
-        "Pegasus Light: 264 EUR",
-        "Pegasus Saver: 320 EUR",
-        "Pegasus Saver Plus: 350 EUR",
-        "Pegasus Comfort Flex: 376 EUR",
-        "lastminute.com Standard: 261 EUR"
+        "Pegasus Light: 253 EUR",
+        "Pegasus Saver: 309 EUR",
+        "Pegasus Saver Plus: 339 EUR",
+        "Pegasus Comfort Flex: 365 EUR",
+        "Booking.com Standard: 243 EUR"
       ],
       "flight_numbers": [
         "PC 1312"
       ],
       "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE3KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0xNygAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
       "outbound_date": "2027-03-17",
-      "price": 264,
+      "price": 253,
       "return_date": "2027-04-17",
       "stops_count": 0,
       "total_duration_min": 230,
@@ -706,7 +706,7 @@
       ],
       "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE3KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0xOSgAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
       "outbound_date": "2027-03-17",
-      "price": 264,
+      "price": 260,
       "return_date": "2027-04-19",
       "stops_count": 0,
       "total_duration_min": 230,
@@ -732,7 +732,7 @@
       ],
       "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE3KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0yMCgAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
       "outbound_date": "2027-03-17",
-      "price": 275,
+      "price": 273,
       "return_date": "2027-04-20",
       "stops_count": 0,
       "total_duration_min": 230,
@@ -758,7 +758,7 @@
       ],
       "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE3KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0yMSgAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
       "outbound_date": "2027-03-17",
-      "price": 285,
+      "price": 282,
       "return_date": "2027-04-21",
       "stops_count": 0,
       "total_duration_min": 230,

@@ -5,33 +5,33 @@
     ],
     "arrival_id": "SAW",
     "arrival_query": "IST,SAW",
-    "arrival_time": "2027-03-16 19:10",
+    "arrival_time": "2027-03-18 23:25",
     "baggage_notes": [],
     "carry_on_bags": 1,
     "checked_bag_fee_est": null,
     "currency": "EUR",
     "departure_id": "HEL",
-    "departure_time": "2027-03-16 14:20",
+    "departure_time": "2027-03-18 18:35",
     "fare_tiers": [
-      "Pegasus Light: 224 EUR",
-      "Pegasus Saver: 278 EUR",
-      "Pegasus Saver Plus: 308 EUR",
-      "Pegasus Comfort Flex: 334 EUR",
-      "Flightnetwork Standard: 244 EUR"
+      "Pegasus Light: 223 EUR",
+      "Pegasus Saver: 277 EUR",
+      "Pegasus Saver Plus: 307 EUR",
+      "Pegasus Comfort Flex: 333 EUR",
+      "Booking.com Standard: 213 EUR"
     ],
     "flight_numbers": [
-      "PC 1312"
+      "PC 1314"
     ],
-    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE2KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0xNygAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
-    "outbound_date": "2027-03-16",
-    "price": 224,
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE4KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0xNygAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
+    "outbound_date": "2027-03-18",
+    "price": 223,
     "return_date": "2027-04-17",
     "stops_count": 0,
     "total_duration_min": 230,
     "total_with_checked_bag_est": null,
-    "trip_days": 32
+    "trip_days": 30
   },
-  "cursor": 27,
+  "cursor": 32,
   "history": {
     "2027-03-14_2027-04-13": {
       "airlines": [
@@ -784,7 +784,7 @@
       ],
       "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE3KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0yMigAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
       "outbound_date": "2027-03-17",
-      "price": 297,
+      "price": 275,
       "return_date": "2027-04-22",
       "stops_count": 0,
       "total_duration_min": 230,
@@ -805,18 +805,18 @@
       "departure_id": "HEL",
       "departure_time": "2027-03-18 18:35",
       "fare_tiers": [
-        "Pegasus Light: 247 EUR",
-        "Pegasus Saver: 303 EUR",
-        "Pegasus Saver Plus: 333 EUR",
-        "Pegasus Comfort Flex: 359 EUR",
-        "Flightnetwork Standard: 267 EUR"
+        "Pegasus Light: 223 EUR",
+        "Pegasus Saver: 277 EUR",
+        "Pegasus Saver Plus: 307 EUR",
+        "Pegasus Comfort Flex: 333 EUR",
+        "Booking.com Standard: 213 EUR"
       ],
       "flight_numbers": [
         "PC 1314"
       ],
       "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE4KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0xNygAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
       "outbound_date": "2027-03-18",
-      "price": 247,
+      "price": 223,
       "return_date": "2027-04-17",
       "stops_count": 0,
       "total_duration_min": 230,
@@ -868,7 +868,7 @@
       ],
       "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE4KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0xOSgAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
       "outbound_date": "2027-03-18",
-      "price": 247,
+      "price": 230,
       "return_date": "2027-04-19",
       "stops_count": 0,
       "total_duration_min": 230,
@@ -894,7 +894,7 @@
       ],
       "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE4KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0yMCgAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
       "outbound_date": "2027-03-18",
-      "price": 258,
+      "price": 243,
       "return_date": "2027-04-20",
       "stops_count": 0,
       "total_duration_min": 230,

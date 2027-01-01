@@ -31,7 +31,7 @@
     "total_with_checked_bag_est": null,
     "trip_days": 30
   },
-  "cursor": 7,
+  "cursor": 12,
   "history": {
     "2027-03-14_2027-04-13": {
       "airlines": [
@@ -240,7 +240,7 @@
       ],
       "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE1KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0xNCgAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
       "outbound_date": "2027-03-15",
-      "price": 318,
+      "price": 290,
       "return_date": "2027-04-14",
       "stops_count": 0,
       "total_duration_min": 230,
@@ -266,7 +266,7 @@
       ],
       "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE1KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0xNSgAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
       "outbound_date": "2027-03-15",
-      "price": 314,
+      "price": 287,
       "return_date": "2027-04-15",
       "stops_count": 0,
       "total_duration_min": 230,
@@ -292,7 +292,7 @@
       ],
       "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE1KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0xNigAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
       "outbound_date": "2027-03-15",
-      "price": 309,
+      "price": 282,
       "return_date": "2027-04-16",
       "stops_count": 0,
       "total_duration_min": 230,
@@ -313,18 +313,18 @@
       "departure_id": "HEL",
       "departure_time": "2027-03-15 14:50",
       "fare_tiers": [
-        "Pegasus Light: 284 EUR",
-        "Pegasus Saver: 340 EUR",
-        "Pegasus Saver Plus: 370 EUR",
-        "Pegasus Comfort Flex: 396 EUR",
-        "Flightnetwork Standard: 304 EUR"
+        "Pegasus Light: 252 EUR",
+        "Pegasus Saver: 308 EUR",
+        "Pegasus Saver Plus: 338 EUR",
+        "Pegasus Comfort Flex: 364 EUR",
+        "Booking.com Standard: 242 EUR"
       ],
       "flight_numbers": [
         "PC 1312"
       ],
       "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE1KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0xNygAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
       "outbound_date": "2027-03-15",
-      "price": 284,
+      "price": 252,
       "return_date": "2027-04-17",
       "stops_count": 0,
       "total_duration_min": 230,
@@ -350,7 +350,7 @@
       ],
       "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=fi&curr=EUR&tfs=CBwQAhopEgoyMDI3LTAzLTE1KABqBwgBEgNIRUxyBwgBEgNJU1RyBwgBEgNTQVcaKRIKMjAyNy0wNC0xOCgAagcIARIDSVNUagcIARIDU0FXcgcIARIDSEVMQAFIAXABmAEB&tfu=EgIIAQ",
       "outbound_date": "2027-03-15",
-      "price": 288,
+      "price": 277,
       "return_date": "2027-04-18",
       "stops_count": 0,
       "total_duration_min": 230,
